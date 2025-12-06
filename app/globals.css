@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Prevent text size adjustment on orientation change */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth scrolling (respect user preference) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+body {
+  font-family: var(--font-sans);
+  @apply text-secondary-900 bg-white antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  @apply font-bold tracking-tight;
+}
+
+/* ============================================
+   FORM INPUTS - Mobile Optimized
+   ============================================ */
+
+/* Prevent iOS zoom on focus (16px minimum) */
+input, select, textarea {
+  font-size: 16px;
+}
+
+/* ============================================
+   MOBILE VIEWPORT FIX
+   ============================================ */
+
+/* Fix for 100vh on mobile browsers */
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ============================================
+   SCROLL CONTAINERS
+   ============================================ */
+
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Prevent pull-to-refresh on specific elements */
+.no-pull-refresh {
+  overscroll-behavior-y: contain;
+}
+
+/* ============================================
+   FOCUS STYLES
+   ============================================ */
+
+/* Visible focus for keyboard navigation */
+:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+
+.container {
+  @apply max-w-7xl;
+}
+
+/* ============================================
+   SECTION SPACING
+   ============================================ */
+
+.section {
+  @apply py-12 md:py-16 lg:py-20;
+}
+
+.section-sm {
+  @apply py-8 md:py-12;
+}
+
+.section-lg {
+  @apply py-16 md:py-24 lg:py-32;
+}
